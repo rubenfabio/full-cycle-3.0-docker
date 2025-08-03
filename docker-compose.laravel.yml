@@ -1,0 +1,30 @@
+
+services:
+  nginx:
+    image: rubenfabiodev/nginx:latest
+    container_name: nginx
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile.prod
+    ports:
+      - "8080:80"
+    networks:
+      - laranet
+    volumes:
+      - laravel_code:/var/www
+    depends_on:
+      - laravel
+  laravel:
+    image: rubenfabiodev/laravel:latest
+    container_name: laravel
+    build:
+      context: ./laravel
+      dockerfile: Dockerfile.prod
+    networks:
+      - laranet
+    volumes:
+      - laravel_code:/var/www
+networks:
+  laranet:
+volumes:
+  laravel_code:
